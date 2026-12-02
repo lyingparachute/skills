@@ -37,7 +37,7 @@ The map of my skills and how they chain. `[user]` = invoked by typing it; `[mode
 `improve-codebase` [model] (drives `graphify` output or `zoom-out`, `judo-review`, `exec-plan`, `plan-feature` for user-facing picks), then hand its plans to `implement`
 
 **Research a question**
-`research` [model] (web primary sources) · `nlm-skill` [model] (NotebookLM) · `graphify` [model] (this codebase)
+`research` [model] (web primary sources) · `nlm-skill` [model] (NotebookLM: course guidance and prior research) · `graphify` [model] (this codebase)
 
 **Improve the agent's environment**
 `retro` [user] - after a session that went sideways, before you clear it.

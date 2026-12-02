@@ -63,6 +63,10 @@ Done when every changed block has one line in your reply or commit message: the 
 
 When the user uses a term that conflicts with the existing language in `GLOSSARY.md`, call it out immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y - which is it?"
 
+### Check prior art
+
+Before you name a new concept or draw a boundary, query the matching course notebook from the `nlm-skill` "Existing notebooks" table. Use the rules it returns as terms to contest and as edge-case scenarios.
+
 ### Sharpen fuzzy language
 
 When the user uses vague or overloaded terms, propose a precise canonical term. "You're saying 'account' - do you mean the Customer or the User? Those are different things."

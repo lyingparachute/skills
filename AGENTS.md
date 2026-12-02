@@ -24,7 +24,7 @@
 ## Research
 
 - **Fetch docs for anything that changes between versions.** Third-party libraries, frameworks, SDKs, CLIs, and vendor APIs: fetch the real docs before you use them, even when the answer feels obvious. Training data goes stale, and made-up APIs are the top failure mode. Use `context7` MCP first. Stable language built-ins (`Array.map`, `java.util.Optional`) need no fetch.
-- **Prior research first, then deep research.** Before deep research, check existing NotebookLM notebooks (`nlm-skill`). Use `nlm` for new external deep research only if no existing notebook fits.
+- **Query the course notebooks before you design.** Modeling a domain concept, drawing module or aggregate boundaries, refactoring legacy code, or building an LLM feature or agent setup → query the matching NotebookLM notebook first. The `nlm-skill` "Existing notebooks" table names which notebook fits which moment. Before deep research, check the notebooks too; use `nlm` for new external deep research only if none fits.
 
 ## Code Quality
 

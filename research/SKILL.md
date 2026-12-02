@@ -3,6 +3,8 @@ name: research
 description: "Use when the user wants a topic researched against primary sources, docs or API facts gathered into a Markdown file, or reading work handed to a background agent."
 ---
 
+Before deep research, check the `nlm-skill` "Existing notebooks" table; a notebook answer points to sources, and primary-source checks still apply.
+
 Spin up a **background agent** to do the research, so you keep working while it reads. Start it with a fresh context window.
 
 Its job:

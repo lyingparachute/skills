@@ -1,7 +1,7 @@
 ---
 name: nlm-skill
 version: "0.16.6"
-description: "Use when the user mentions nlm, NotebookLM, or notebook lm, or wants to create notebooks, add sources, generate podcasts, reports, quizzes, slides, or other NotebookLM content, chat with sources, or automate NotebookLM. Also use before deep research, to check existing notebooks first."
+description: "Use when the user mentions nlm, NotebookLM, or notebook lm, or wants to create notebooks, add sources, generate NotebookLM content, chat with sources, or automate NotebookLM. Also use before deep research, and to query our course notebooks before modeling a domain concept, drawing module or aggregate boundaries, refactoring legacy code, or building an LLM feature or agent setup."
 ---
 
 # Gemini Notebook CLI & MCP Expert
@@ -37,10 +37,23 @@ Check the active account before a mutation when more than one profile is saved: 
 
 ## Existing notebooks
 
-Check these before deep research; the global rules file points here.
+Our course notebooks are prior art for design work. Query the matching one at the moment named below, before you settle the design, not only before deep research.
 
-- `DDD`: Domain-Driven Design.
-- `AI_DEVS`: building AI agents, agentic workflows.
+| Alias | Notebook | Query it when | Example questions |
+|---|---|---|---|
+| `archetypes` | Archetypy oprogramowania | Modeling something a known archetype already solves: product and catalog, pricing over time, rules, graphs, accounting (ledgers, balances), party (customers, roles), inventory and availability (booking a slot, staff, room), ordering, plan vs execution. Ask first, then model. | "Which archetype fits X, and what are its rules?" "How does the Availability model stop two people booking the same slot?" |
+| `ddd` | DDD | Designing a new feature or module: where module and aggregate boundaries go, consistency units and locking (optimistic vs pessimistic), one model or two, domain vs presentation or integration logic, hexagonal ports, value objects. | "Is a staff schedule and a visit one model or two?" "What heuristics split these into autonomous models?" |
+| `legacy-fighter` | Legacy Fighter | Changing code that already exists and hurts: a big untested class, logic spread across handlers, slow reports. Where to start, how to pin behavior with tests, how to refactor toward a value object, aggregate, bounded context, or CQRS, and when not to. | "How do I pin this before I extract an aggregate?" "When is CQRS worth it for a slow report?" |
+| `ai-devs` | AI_DEVS_EN | Building a feature on an LLM (assistant, agent, tool calls, RAG, memory), or shaping agent instructions, context, skills, and evals. Covers tools, context and memory, agent design, evaluation, knowledge bases, cost and rate limits, production. | "How should I chunk documents for retrieval?" "How do I test an agent whose answers vary?" "How do I cut token cost?" |
+
+- `ai-devs-pl` is the Polish original of AI_DEVS_EN. Use it only when the user wants Polish.
+- `Finanse`, `hm-2026` and `im703-2027` are personal (investing, training). Use them only when the user asks about those topics.
+- Start a fresh chat for each question (CLI `--new-conversation`, MCP `new_conversation=True`) and name the answer language in the question ("Answer in English."); Polish sources then answer in that language, with citations. Archetypy answers cite rule ids such as `AO-M12-L04-R2`: copy them into the plan or decision row.
+- An answer is prior art, not truth about this codebase. Check it against the code and the repo rules before you act; where they disagree, the repo rules win and the decision row says why.
+- Aliases work in the CLI (`nlm notebook query <alias>`). MCP tools take the notebook UUID: get it with `nlm alias get <alias>` or from `notebook_list` by title.
+- Two notebooks fit (a legacy refactor toward an archetype): ask each one its own fresh question.
+- Ask in generic domain terms ("a clinic books staff time slots"). Keep code, customer data, and secrets out of the question: the query goes to an external service.
+- One decision, one query: reuse an answer you already have for the same decision instead of asking again.
 
 Use `nlm` for new external deep research only if no existing notebook fits.
 

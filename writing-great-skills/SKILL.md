@@ -48,6 +48,8 @@ Push too little down and the top bloats; push too much and you hide material the
 
 Where the ladder decides _how far down_ a piece sits, **co-location** decides _what sits beside it_ once there: keep a concept's definition, rules, and caveats under one heading rather than scattered, so reading one part brings its neighbours with it.
 
+When a decision turns on what context an agent needs, how to phrase its instructions, or how to eval a skill, query the AI_DEVS notebook from the `nlm-skill` "Existing notebooks" table.
+
 ## When to split
 
 **Granularity** is how finely you divide skills, and each cut spends one of the two loads, so split only when the cut earns it. Two cuts:

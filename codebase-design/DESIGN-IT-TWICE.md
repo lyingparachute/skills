@@ -8,6 +8,8 @@ Uses the vocabulary in [SKILL.md](SKILL.md) - **module**, **interface**, **seam*
 
 ### 1. Frame the problem space
 
+When the candidate is a domain module or aggregate, query `ddd` (and `archetypes` when a known archetype fits) from the `nlm-skill` "Existing notebooks" table first, or reuse an answer already fetched for this decision. A returned rule becomes a constraint below only after you check it against the code and repo rules.
+
 Before spawning sub-agents, write a user-facing explanation of the problem space for the chosen candidate:
 
 - The constraints any new interface would need to satisfy

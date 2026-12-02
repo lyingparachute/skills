@@ -2,6 +2,8 @@
 
 A refactor changes structure and keeps behavior. It is not part of the red-green loop.
 
+Refactoring toward a value object, aggregate, bounded context, or CQRS: query `legacy-fighter` for the move first (see the `nlm-skill` "Existing notebooks" table).
+
 1. **Split bugs out.** A real bug or missing feature found on the way is its own change. Ship the structural change first, against the pinned behavior.
 2. **Pin current behavior.** Write a characterization test, snapshot, or equivalence harness before structure moves. A type check and lint are not a pin.
 3. **Subtract first.** Delete dead code, collapse one-caller wrappers, and drop redundant validators before you add the new shape. Revert a cleanup that "might help".

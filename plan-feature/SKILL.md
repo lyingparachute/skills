@@ -51,7 +51,7 @@ Done when every capability has a story, and every walkthrough step lists its err
 
 Sweep for decisions twice: along every walkthrough step, and across the areas data model, public API, errors, security, migration and rollout, observability, test seams, and UI. Every step and every area ends with its decisions or a "none needed" line.
 
-For each decision, fill its row. Prior art, meaning a production open-source project, a standard, or a known pattern with a link, is required for decisions that are hard to reverse or shared across plans.
+For each decision, fill its row. Prior art, meaning a production open-source project, a standard, or a known pattern with a link, is required for decisions that are hard to reverse or shared across plans. For data model, aggregate and module decisions, query the matching course notebook from the `nlm-skill` "Existing notebooks" table first. Its answer names the pattern. Record the notebook alias and cited source title as provenance, add a public link to the pattern when one exists, and say in the decision row how the pattern was checked against the code.
 
 For the interface of each new module that other plans use or that is hard to reverse, call the Skill tool with `codebase-design` and run its design-it-twice once, with 3 agents, and skip its presentation steps. The comparison and recommendation become that decision's options and choice.
 
