@@ -20,7 +20,7 @@ Design for this contributor: an agent that sees only the files it opened, copies
 
 2. **Pick the rung.** Each class gets the highest rung of the ladder that works. Done when every class has a rung and, for each rung above it, one line on why that rung fails here.
 
-3. **Fix and prove**, most frequent class first, one commit per class. A fix that needs a plan goes to `exec-plan`, with the class and its evidence as the problem statement. Every new check goes **red** on a real past mistake, replayed from its commit, and green on the fix. Wire it into the repo's own check command, the one CI runs, so local and CI run the same command. Done when every class is fixed with its red and green output, or sits in a plan.
+3. **Fix and prove**, most frequent class first, one commit per class. Every new check goes **red** on a real past mistake, replayed from its commit, and green on the fix. Wire it into the repo's own check command, the one CI runs, so local and CI run the same command. Done when every class is fixed with its red and green output, or, when the user deferred it, sits in a plan per `exec-plan`.
 
 4. **Update the enforcement table** (below). Done when every fixed class has a row, and every row whose mistake can no longer be written is deleted.
 
@@ -30,7 +30,7 @@ Design for this contributor: an agent that sees only the files it opened, copies
 
 1. **Architecture**: the mistake has nowhere to live. Give each piece of state one owner and each task one supported way. Hide internals so the wrong import fails. Wrap an API that takes nuance to use well (an effect hook, a timer, a raw query) in one owner module, and ban it everywhere else. Put a file's role in its path, as a suffix or a directory, and key checks on that path (code that runs every frame lives in `*.hot.ts`, and a check bans allocation there). A path adds restrictions only. Rights come from a closed, named list, so a rename cannot make a check pass. Replace hand-synced lists with a single source of truth. Delete the old ways and the dead code an agent would copy. For a new seam, call the Skill tool with `codebase-design`.
 2. **Types**: the bad state does not compile. Call the Skill tool with `type-system-discipline`.
-3. **Check**: bad code still compiles, so a lint rule or CI check fails it, and its error message names the file, type, or function to use instead. Where the pattern is already common, make the check a **ratchet**: it fails only when a change adds more. A ratchet ships with a plan, per `exec-plan`, that takes its count to zero, because agents copy every case still standing.
+3. **Check**: bad code still compiles, so a lint rule or CI check fails it, and its error message names the file, type, or function to use instead. Where the pattern is already common, make the check a **ratchet**: it fails only when a change adds more. Take its count to zero in the same work, because agents copy every case still standing. Only when the user defers that part, it goes in a plan per `exec-plan`.
 4. **Test**: the behavior is pinned. Fix or delete any test that still passes when its behavior breaks, or that fails when only the internals change. New tests follow `tdd`.
 5. **Rule**: a line in a durable doc, for judgement calls only, because nothing fails when an agent skips it. Call the Skill tool with `domain-modeling` and run its contest.
 

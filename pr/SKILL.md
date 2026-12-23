@@ -114,3 +114,7 @@ The base is the PR's target branch, which is often not `main`. For an open PR, r
 4. Check the branch is 0 commits behind `origin/<base>`. The base moved while you worked → repeat from step 1.
 
 Done when the push landed and the branch is 0 behind its base.
+
+### Approval after a rebase
+
+An approval survives a **clean rebase**: no conflicts, and the PR's own diff is the same as before. When the user asked you to merge, that approval still counts: wait for no new one. A new review is needed only when you resolved a conflict, the diff changed, or the host dismissed the approval.

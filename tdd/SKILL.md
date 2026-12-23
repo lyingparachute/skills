@@ -42,9 +42,7 @@ The examples still cover each case in the story; the property covers the inputs 
 
 A **seam** is the public boundary you test at: the interface where you observe behavior without reaching inside. Tests live at seams, never against internals.
 
-**Test only at pre-agreed seams.** Before writing any test, write down the seams under test and confirm them with the user. No test is written at an unconfirmed seam. You can't test everything - agreeing the seams up front is how testing effort lands on the critical paths and complex logic instead of every edge case.
-
-Ask: "What's the public interface, and which seams should we test?" Give each proposed seam a one-line note on what it catches and what it misses.
+**Test only at named seams.** Before writing any test, write down the seams under test, with a one-line note on what each catches and what it misses. Pick them yourself, or take the ones the plan names. You can't test everything - naming the seams up front is how testing effort lands on the critical paths and complex logic instead of every edge case.
 
 ## Anti-patterns
 

@@ -207,7 +207,7 @@ Do not end the run before one of exactly two terminal states: (a) all Phase 6 ar
 
 ## Requested remediation
 
-For audit-only requests, stop after the report without editing target source. When fixes are requested, fix verified findings in small batches ordered by severity, external reachability, and shared root cause. Do not wait for unrelated hunting to finish. Plan each batch with `exec-plan` and follow the target repository's implementation, security, and verification rules.
+For audit-only requests, stop after the report without editing target source. When fixes are requested, fix verified findings in small batches ordered by severity, external reachability, and shared root cause. Do not wait for unrelated hunting to finish. Build each batch as a direct change per the global rules file, and follow the target repository's implementation, security, and verification rules.
 
 Before editing a batch, complete its candidate/final-record review and both schema checks. Freeze its verified records, ledger checkpoint, source manifest, dirty/untracked source snapshots, and reproduction artifacts under `<output-dir>/batches/<batch-id>/`. Exclude environment files, credentials, and unrelated data. Preserve confirmed baseline records after a fix; they describe the source where the defect was established.
 

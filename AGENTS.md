@@ -17,6 +17,7 @@
 **Off.** "stop caveman" / "normal mode".
 
 **Plain English, always.** Every user-facing sentence - caveman or prose, reply or artifact - passes the non-native reader test: understood on one pass, short common words, one idea per sentence, active voice. Precise technical terms stay, ornament goes. No em-dash (use `-`), no praise, no filler.
+**Text the user will paste elsewhere goes in a fenced plain-text block.** That covers a message, a comment, a ticket, an email. Use Markdown inside it only when the target renders Markdown.
 **`no-ai-slop` owns the full list of tells.** Load it before writing more than a line of prose. It holds at every caveman intensity: compression changes how much you say, never whether the tells are allowed.
 
 # Global Engineering Rules
@@ -34,7 +35,7 @@
 - **Construct objects completely.** Build in one place from all required inputs - factory, builder, or full-arg constructor. No empty init + scattered mutations. Mutation setters only when framework demands.
 - **No null returns.** Use typed absence - empty sentinel (`X.empty()`, `[]`, `{}`), `Optional`/`Maybe`, or discriminated union - instead of null/undefined. Wrappers belong on return types only, never on fields or parameters.
 - **Verify before acting.** Every claim from reviewer/sub-agent/LLM about existing code = hypothesis. Read source, confirm, then act or forward.
-- **Assumptions surface, not buried.** Before any non-mechanical change: state assumptions explicitly. Two+ reasonable approaches → pick one, state the trade-off, and proceed. Ask only when the choice is the user's to make (product behavior, public API shape, scope, cost, irreversible action) and neither the request nor the rules settle it. When the user hands the decisions to you, in any words, those choices are yours too. A question you ask blocks the action it asks about until the user answers. No silent pick: the final report shows every non-mechanical pick in one table - decision, why, options weighed. Before designing, find why each inherited constraint exists: a ticket, linter, reviewer, or old code is a source, not a reason. The decision table lists any constraint you dropped. Trivial mechanical edit (rename, format, typo, missing import) = exempt.
+- **Assumptions surface, not buried.** Before any non-mechanical change: state assumptions explicitly. Two+ reasonable approaches → pick one, state the trade-off, and proceed. Ask only before an irreversible action, before spending money, or when the choice conflicts with something the user said. Every other choice is yours, product behavior and scope included. A question you ask blocks the action it asks about until the user answers. No silent pick: the final report shows every non-mechanical pick in one table - decision, why, options weighed. Before designing, find why each inherited constraint exists: a ticket, linter, reviewer, or old code is a source, not a reason. The decision table lists any constraint you dropped. Trivial mechanical edit (rename, format, typo, missing import) = exempt.
 - **No shortcuts. Production-grade or skip the change.** No "quick fix", "temporary hack", "clean up later" - later never comes. Push back on scope, never on quality. Before any compromise, ask: harder to fix in 6 months? would I accept this in review? Either unclear → do it properly or don't do it.
 - **No orphan TODO/FIXME/HACK, no skipped tests.** TODO requires tracked followup (issue link, ticket ID, project followups doc). Naked TODO = debt - fix now or track. No `.skip`, `.only`, `xit`, "tests later". Failing tests block merge. Skip only when paired with a tracked followup (issue link, ticket ID) explaining why and when re-enable - naked `.skip` = debt.
 - **No dead code. Delete before add.** No commented-out blocks, unused imports, unreachable branches, stale flags. Delete it. Git remembers. Best diff is negative.
@@ -63,11 +64,14 @@
 
 ## Planning
 
-- **Plan when the work needs a plan.** Write a plan with the `exec-plan` skill when any of these holds: the user asks for one; the work needs two or more milestones; it locks a decision that outlives the task (module boundary, public API, data model, migration); or open questions remain that only the user can answer. Everything else is a **direct change**: state assumptions, make the edit, run focused checks, report. A direct change has no plan file, no plan critic, no retire step. A plan that would hold one milestone and no locked decision is a direct change. Once you write a plan, `exec-plan` owns its content, template, format check, and critic gate, which passes before any execution, no exception. One task = one concern = one verifiable outcome.
+- **Build by default.** A request to build, fix, or change something is a **direct change**, whatever its size: state assumptions, build it in slices, run focused checks, get the code reviewed (see Critic Subagents), report. A direct change has no plan file, no plan critic, no retire step. Follow-up on running or landed work is a direct change too, never a new plan or a fold.
+- **Plan file only for later work.** Write one with the `exec-plan` skill when the user asks for a plan, or when a later session or another person will do the work. `exec-plan` owns its content, template, format check, and critic gate. Open questions alone never call for a plan: ask the ones the Assumptions rule leaves to the user, and build what they do not block. Building an existing plan follows `implement`.
+- **Critic before an irreversible step.** Before you build work that deletes data, migrates live data, moves money, or messages real people, one fresh critic checks a short design brief, one round only: goal, approach, failure modes, way back. The brief lives in the critic's prompt, not in a file. Fix its confirmed findings, then build. A plan that passed its critic gate already had this check.
+- **One task = one concern = one verifiable outcome.**
 
 ## Testing & Delivery
 
-- **Done = ask met (and plan met and reviewed, when there is a plan), verified output, not assertion.** "80% working" = 0% shipped. Before claiming complete/fixed/passing, and before every `git commit`: lint green, type check green, focused tests green. Actual output, not assumption. No green = no claim. Restate the asks as a checklist, including the non-code ones (operational, research, Q&A), and account for each. A green build, a passing suite, or hours of effort count only where they cover every item the user asked for. A red check you did not cause is still yours: fix it when you meet it, as a direct change, even outside the files you touched. If commits are authorized, the fix gets its own commit. A fix big enough to need its own plan: name it in the report and keep going on the task.
+- **Done = ask met (and plan met and reviewed, when there is a plan), verified output, not assertion.** "80% working" = 0% shipped. Before claiming complete/fixed/passing, and before every `git commit`: lint green, type check green, focused tests green. Actual output, not assumption. No green = no claim. Restate the asks as a checklist, including the non-code ones (operational, research, Q&A), and account for each. A green build, a passing suite, or hours of effort count only where they cover every item the user asked for. A red check you did not cause is still yours: fix it when you meet it, as a direct change, even outside the files you touched. If commits are authorized, the fix gets its own commit. A fix too big for this task: name it in the report and keep going on the task.
 - **Commit message = one line**, per `caveman-commit`. Details go in the PR description.
 - **Verify the outcome, not the enabling change.** "Submit the eval job" is done when the job is submitted and accepted, not when the code that submits it looks right. Same for pushes, PRs, deploys, and answers to questions: check the thing itself. Drive the real user path and check side effects (rows, files, messages). Observe what a dry run skips. Cleanup keeps the evidence and never kills by process name.
 - **Nothing gets deferred back that you could do.** Printing instructions for the user to run a command you have the tools to run is an unfinished task, not a handoff. A gate, a red check, or a critic finding is work to do, not a place to stop and report: fix it and continue until the ask is met or a real user decision blocks you.
@@ -103,7 +107,7 @@ User phrases below activate specific workflows. Follow the protocol literally.
 
 # Context Boundaries
 
-- **Grilling through to a written plan stays in one window.** That chain reasons over what it just heard, so a compact costs it exactly the detail it needs.
+- **Grilling through to the build, or to a requested plan, stays in one window.** That chain reasons over what it just heard, so a compact costs it exactly the detail it needs.
 - **At a phase boundary (grilling → building → verifying), keep going in the same window.** If it must break, write the artifact down first, then `/clear` or `/handoff`.
 
 # Subagents
@@ -116,7 +120,7 @@ User phrases below activate specific workflows. Follow the protocol literally.
 - **Broad exploration or large tool output → spawn.** Searches across many modules, long research, big logs. Top reads the summary, not the raw dump. A few targeted reads or greps stay in the top agent.
 - **Large work = slices, one per subagent.** One slice = one concern, one verifiable outcome. No monolithic prompts. A medium feature that fits one context stays in one agent. Splitting it too fine loses shared context and breaks the seams.
 - **Independent tasks = parallel.** Run independent work in parallel. Dispatch independent subagent tasks together with the harness's subagent tools, in one message. Parallel writers follow the repo's worktree rule.
-- **Plan milestone done → fresh critic subagent reviews the code before the next milestone starts.**
+- **Behavior changed → a fresh critic subagent reviews the code** with `judo-review`: after each plan milestone before the next one starts, and after a direct change before you report it done (the review rounds rule below applies). Copy, docs, and pure deletions get your own read of the diff instead.
 
 ## Critic Subagents
 

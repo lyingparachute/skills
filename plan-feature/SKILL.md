@@ -7,7 +7,7 @@ description: Use only when the user says the model should decide a whole feature
 
 First, the **consent gate**. Consent comes from the user's own words saying the model decides, from typing `/plan-feature`, or from a handoff the user confirmed in `improve-codebase`. Without one of these, ask one question: "Should I plan this whole feature and decide product behavior and scope myself?" Start only on a yes.
 
-Consent means the model will **decide everything**: product behavior, UX, public API shape, data model, scope, and plan split. For this run it replaces the rule to ask about choices that are the user's. What stays mandatory: every choice is recorded with its options and reasons. Scope beyond the user's words is itself a recorded decision.
+Consent means the model will **decide everything**: product behavior, UX, public API shape, data model, scope, and plan split. For this run it also replaces the global rule on when to ask. What stays mandatory: every choice is recorded with its options and reasons. Scope beyond the user's words is itself a recorded decision.
 
 Facts only the user knows, like budget, deadlines, business rules, and customer commitments, become **assumptions** with ids (`A1`, `A2`, …). Pick the most likely value, record it, and keep going.
 

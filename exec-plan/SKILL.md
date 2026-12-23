@@ -5,7 +5,7 @@ description: "Use when writing, folding into, or revising an execution plan, wri
 
 # Exec Plan
 
-Author plans as self-contained briefs, alone or in a feature folder (see Feature folder), then gate them through **one fresh-context critic round** before execution. A second round runs only when round 1 found a BLOCKER or MAJOR. The Critic Gate below sets how it runs. A plan with zero critic rounds is a draft, not a plan.
+Author plans as self-contained briefs, alone or in a feature folder (see Feature folder), then gate them through **one fresh-context critic round** before you mark them `ready`. A second round runs only when round 1 found a BLOCKER or MAJOR. The Critic Gate below sets how it runs. A plan with zero critic rounds is a draft, not a plan.
 
 `<plans-dir>` is wherever the project keeps plans (e.g. `.agents/plans/`, `docs/plans/`).
 
@@ -89,11 +89,11 @@ Quote the plan on disagreement; cite `file:line` for reality. If the plan is fin
 
 ## Execution & Lifecycle
 
-Once `Status: ready`, the baton passes out of this skill (a fold sends it back to `draft`): /implement executes the plan as a contract and keeps its Status, Progress, and DoD current; /plan-retire closes it out. This skill's job ends at `ready`.
+Once `Status: ready`, the baton passes out of this skill (a fold sends it back to `draft`): /implement executes the plan as a contract (it also takes a draft: it checks the facts and builds, with no critic round) and keeps its Status, Progress, and DoD current; /plan-retire closes it out. This skill's job ends at `ready`.
 
 ## Red Flags
 
-- "The plan is simple, it needs no critic" - one fresh round minimum, no exception. If it is that simple (one milestone, no locked decision), it is a direct change per the global rules file: drop the draft and make the edit.
+- "The plan is simple, it needs no critic" - one fresh round minimum for a plan that waits for later work. If you just started the draft and the user wants the work built in this session, it is a direct change per the global rules file: drop the draft and build. An existing plan goes to /implement.
 - Writing implementation code/pseudo-code into milestones - that's the implementer's job.
 - A DoD bullet with no command - untestable = not done-able.
 - "This is new work, it needs its own plan" - search for a fold target first.

@@ -13,7 +13,10 @@ The map of my skills and how they chain. `[user]` = invoked by typing it; `[mode
 ## Chains
 
 **Ship a feature**
-`grill-with-docs` [user] → `exec-plan` [model] → `implement` [model] (drives `tdd`, `impeccable` for UI, `judo-review`, `receiving-code-review`) → `caveman-commit` [model] → `pr` [model] (when it goes up as a PR) → `plan-retire` [model]
+`grill-with-docs` [user] → `implement` [model] (drives `tdd`, `impeccable` for UI, `judo-review`, `receiving-code-review`) → `caveman-commit` [model] → `pr` [model] (when it goes up as a PR)
+
+**Plan now, build later**
+`exec-plan` [model] when a later session or another person does the work → `implement` in that session → `plan-retire` [model]
 
 **Plan a feature, model decides**
 `plan-feature` [model] (drives `zoom-out`, `improve-codebase` as prep sweep, `impeccable`, `codebase-design`, `domain-modeling`, `receiving-code-review`, `exec-plan`), then hand its plans to `implement`
@@ -28,7 +31,7 @@ The map of my skills and how they chain. `[user]` = invoked by typing it; `[mode
 `self-verify` [model] - fresh verifier subagent, PASS or FAIL per ask. Plan-based work goes to `judo-review`.
 
 **Audit security**
-`security-audit` [user] - hunt vulnerabilities in a repo or named scope. Confirmed findings → `exec-plan`.
+`security-audit` [user] - hunt vulnerabilities in a repo or named scope. Fixes you ask for are built directly.
 
 **Design / build frontend**
 `impeccable` [model] (owns the detail refs + Web Interface Guidelines audit)
@@ -43,7 +46,7 @@ The map of my skills and how they chain. `[user]` = invoked by typing it; `[mode
 `retro` [user] - after a session that went sideways, before you clear it.
 
 **Stop a repeated mistake**
-`correct` [model] - on the second correction of the same mistake. A mistake in a repo's code: it changes the repo (drives `codebase-design`, `type-system-discipline`, `tdd`, `domain-modeling`, `exec-plan` for a fix that needs a plan). A mistake in how the agent works: it asks whether the fix is a skill or a rule. `retro` reads session logs and changes the agent's setup; run it first when the repo's history shows too few corrections.
+`correct` [model] - on the second correction of the same mistake. A mistake in a repo's code: it changes the repo (drives `codebase-design`, `type-system-discipline`, `tdd`, `domain-modeling`, `exec-plan` for a fix the user defers). A mistake in how the agent works: it asks whether the fix is a skill or a rule. `retro` reads session logs and changes the agent's setup; run it first when the repo's history shows too few corrections.
 
 **Author a new skill**
 `writing-great-skills` [user] (the bar every skill here meets)
