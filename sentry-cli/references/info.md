@@ -1,6 +1,6 @@
 ---
 name: sentry-cli-info
-version: 0.45.0
+version: 4.8.0
 description: Print configuration and verify authentication
 requires:
   bins: ["sentry"]

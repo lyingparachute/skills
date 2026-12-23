@@ -26,11 +26,11 @@ When user-invoked skills multiply past what you can remember, that piled-up cogn
 
 ## Writing the description
 
-A model-invoked **description** does two jobs - state what the skill is, and list the **branches** that should trigger it. Every word increases **context load**, so a description earns even harder pruning than the body:
+A model-invoked **description** has one job: say **when** to invoke the skill - the **branches** that should trigger it, plus any "when another skill needs…" reach clause. Do not summarize what the skill does or how it works; that lives in the body, and repeating it wastes **context load** and can lead the agent to imitate the summary instead of loading the skill. Every word pays **context load**, so a description earns even harder pruning than the body:
 
+- **Use trigger phrasing.** Open with "Use when…" (or "Use before…" / "Use for…") so every clause names an invocation condition, not a capability.
 - **Front-load the skill's leading word** - the description is where it does its invocation work.
 - **One trigger per branch.** Synonyms that rename a single branch are **duplication** - "build features using TDD … asks for test-first development" is one branch written twice. Collapse them; keep only genuinely distinct branches.
-- **Cut identity that's already in the body.** Keep the description to triggers, plus any "when another skill needs…" reach clause.
 
 ## Information hierarchy
 
