@@ -1,6 +1,6 @@
 ---
 name: no-ai-slop
-description: "Use before writing more than a line of prose a person will read: replies, tickets, design docs, PR descriptions, review comments, in-repo docs. Also use when the user asks to clean up text or make it sound less like AI. Not for code, code comments, or commit messages (use caveman-commit)."
+description: "Use before writing more than a line of prose a person will read: replies, tickets, design docs, PR descriptions, review comments, in-repo docs, website and product copy in any language. Also use when the user asks to clean up text or make it sound less like AI. Not for code, code comments, or commit messages (use caveman-commit)."
 ---
 
 # No AI Slop
@@ -52,6 +52,8 @@ These are the patterns that read as machine-generated. Cut them on sight, and un
 - **Over-structuring.** Sixteen headed sections where five would do. Structure should follow the content's real shape, not impose a template.
 - **A conclusion that restates the intro.** End when the point is made.
 
+**Writing Polish?** Read [`POLISH.md`](POLISH.md) before the first sentence. It pairs each Polish tell with what to write instead.
+
 ## Pitch it at the right altitude
 
 This is what an architect means by "AI slop" most often: correct content at the wrong level of detail. Match the surface:
@@ -60,6 +62,7 @@ This is what an architect means by "AI slop" most often: correct content at the 
 - **Design / architecture sign-off docs.** State the *problem*, the *proposal*, the *decision being requested*, and the *open questions*, clearly enough to stand on their own. Describe the contract and the module boundary, not the implementation. Keep out class/type lists, package and module layouts, library/SDK choices, and ticket-dependency bookkeeping. Those live in the implementation tickets, not here. (Exception: when a specific library or version *is* the decision being signed off, name it.) If a reader would ask "why this approach?", the doc should answer without them digging.
 - **Issues / tickets.** State the **contract**: the request and response format, auth, and errors, scope (in and out), and binary acceptance criteria. Do not prescribe `file:line` implementation, control flow, or helper names. The implementer owns tactics. Give them the *what* and *why*, not a step-by-step of *how*.
 - **In-repo docs** (ADRs, `GLOSSARY.md`, READMEs, `AGENTS.md`). What to keep is decided by the contest in `domain-modeling`; this skill sets the voice. One doc, one mode (tutorial, how-to, reference, or explanation): split and link rather than mix.
+- **Website and product copy.** Say what we sell, what it has, and what the customer does next. A page that rarely changes names the range ("balie mobilne z hydromasażem"). Counts, used or new, year, price and stock change often, so they belong on the product's own page.
 - **PR descriptions.** The sections come from `pr`. This skill sets the voice inside them. Say what changed and why at the level a reviewer needs to judge it. Don't restate the ticket. Skip the play-by-play of how you got there.
 - **Replies to review threads.** Say it is fixed, then at most one sentence on what now behaves differently, in the reviewer's own terms. If "Fixed." answers the comment, write "Fixed." Leave out the commit hash and the commit link. The thread already shows the new diff, and no person cites a SHA in a reply. Leave out the internals too: the provider, the fallback, the order of checks. The reviewer asked about behavior, so answer with behavior.
 - **Review comments.** Every sentence is something the author must do or decide. If they cannot act on it, cut it. Praise is the sentence that fails that test most often: no "nice catch", no "this is well structured", no compliment softening the ask, no praise sandwich around it. Open on the finding. Post the result, not the workings: the ask, plus the one fact that makes it true. A chain of citations proving how you got there ("this constructor null-checks it, and that one defaults it, so…") tells the author about your search, not their change. So does your own trail ("I traced all three paths", "each of the four tests fails on develop"). Say the finding once. Conclusion, restated conclusion, verdict, and ask is one comment doing one job four times. Keep a comment to one location. A second site with the same problem gets its own thread, so the author can resolve it on its own. Skip line numbers the review tool already anchors for you. Evidence belongs beside the ask it justifies, the verdict is the approve / request-changes state, and the full assessment goes to the user in conversation, not the thread, unless they ask you to post it.
@@ -73,7 +76,7 @@ Slop is also confidently-wrong detail. Don't invent API names, limits, or number
 These keep you from doing the wrong thing in the right voice:
 
 - **Don't post without an explicit ask.** "Review this PR" or "look at this ticket" means deliver findings *in the conversation*. Posting a comment, description, or page to a shared system is publishing. Confirm first unless the user clearly asked you to post.
-- **Published content is written in English**, even when the conversation is in another language. (Drafts you show the user for approval can be in the conversation's language. The published artifact is English.)
+- **Published content is written in English**, even when the conversation is in another language. Website copy is the exception: it is written in the language of its page. (Drafts you show the user for approval can be in the conversation's language. The published artifact is English.)
 - **Write in the first person and own it.** It's the user's proposal, not a neutral report and not a letter addressed to the reviewer. "I propose…", "the open decision is…", not "you need to decide" or "the AI suggests".
 - **Compression modes sit on top of this bar, they don't replace it.** Caveman or any other terse mode changes how much you say. The tells stay banned at every intensity.
 
